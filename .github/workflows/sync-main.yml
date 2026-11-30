@@ -20,7 +20,7 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: true
-          ssh-key: ${{ secrets.STABLE_SYNC_KEY }}
+          ssh-key: ${{ secrets.CI_KEY }}
 
       - name: Fast-Forward Main to Stable
         run: |
