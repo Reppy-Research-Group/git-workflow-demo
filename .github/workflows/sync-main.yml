@@ -1,0 +1,29 @@
+name: Sync Main via Fast-Forward
+
+on:
+  push:
+    branches:
+      - stable
+  workflow_dispatch:
+
+jobs:
+  sync-branch:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+          ssh-key: ${{ secrets.STABLE_SYNC_KEY }}
+
+      - name: Fast-Forward Main to Stable
+        run: |
+          git fetch origin stable
+          git merge origin/stable --ff-only
+          git push origin main
